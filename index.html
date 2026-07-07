@@ -482,6 +482,41 @@
     .holo-row-main { flex-wrap: wrap; justify-content: center; }
     .features-grid { grid-template-columns: 1fr; }
   }
+  @media (max-width: 480px) {
+    /* Nav */
+    nav { padding: 12px 16px; }
+    .nav-cta { padding: 7px 14px; font-size: 12px; }
+
+    /* Hero */
+    .hero { padding: 76px 20px 56px; }
+    .hero-inner { gap: 28px; }
+    .hero-h1 { font-size: 32px !important; }
+    .hero-sub { font-size: 15px; margin-bottom: 28px; }
+    .btn-primary { width: 100%; justify-content: center; box-sizing: border-box; }
+
+    /* Browser mockup */
+    .browser-wrap { max-width: 320px; margin: 0 auto; width: 100%; }
+
+    /* Sections */
+    .cards-section, .features-section, .trust-section, .cta-section { padding: 48px 20px; }
+    .section-title { font-size: 26px !important; }
+    .section-sub { font-size: 14px; margin-bottom: 36px; }
+
+    /* Holo cards — 2 per row on tiny screens */
+    .holo-row-main { gap: 10px; }
+    .holo { width: 110px !important; }
+    .holo:nth-child(2) { width: 124px !important; transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-8px) !important; }
+
+    /* Feature cards */
+    .feature-card { padding: 20px 16px; }
+
+    /* Trust pills */
+    .trust-pill { font-size: 13px; padding: 9px 14px; }
+
+    /* CTA section */
+    .cta-title { font-size: 28px !important; }
+    .cta-sub { font-size: 15px; }
+  }
 </style>
 </head>
 <body>
@@ -672,8 +707,8 @@
 
 <!-- ══ FOOTER ══ -->
 <footer>
-  <div>© 2026 Bloom Tab. All rights reserved.</div>
-  <div><a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="mailto:kate@bloom-tab.com">kate@bloom-tab.com</a></div>
+  <div>© 2025 Bloom Tab. All rights reserved.</div>
+  <div><a href="mailto:kate@bloom-tab.com">kate@bloom-tab.com</a></div>
 </footer>
 
 <script>
