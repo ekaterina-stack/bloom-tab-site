@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom Tab — A Cozy, Living New Tab</title>
+<meta name="description" content="Bloom Tab turns your new tab into a cozy, living world — hand-painted skies that quietly follow the real one outside your window.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* dark palette (hero) */
+    --dark-bg: #100c1c;
+    --dark-panel: #1d1526;
+    --dark-tx: #f2e9f6;
+    --dark-tx-soft: rgba(242,233,246,0.55);
+    --gold: #ffd9a8;
+    --pink: #ffb6d9;
+    --purple: #c9a8ff;
+
+    /* light palette (below hero) */
+    --light-bg: #fdf4ff;
+    --light-tx: #1e1030;
+    --light-tx-soft: rgba(30,16,48,0.55);
+    --light-card: rgba(255,255,255,0.85);
+    --light-border: rgba(180,130,230,0.2);
+    --light-purple: #7c3aed;
+    --light-pink: #be185d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--light-bg);
+    color: var(--light-tx);
+    font-family: 'Inter', -apple-system, "SF Pro Text", sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    padding: 16px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.35s, box-shadow 0.35s;
+  }
+  /* dark mode nav (on hero) */
+  nav.is-dark {
+    background: transparent;
+  }
+  /* light mode nav (scrolled past hero) */
+  nav.is-light {
+    background: rgba(253,244,255,0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 1px 0 rgba(180,130,230,0.15);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 600;
+    letter-spacing: -0.02em; color: var(--dark-tx); text-decoration: none;
+    transition: color 0.35s;
+  }
+  nav.is-light .nav-logo { color: var(--light-tx); }
+  .nav-logo img { width: 26px; height: 26px; }
+  .nav-cta {
+    border-radius: 999px;
+    padding: 8px 20px; font-size: 13.5px; font-weight: 500;
+    cursor: pointer; text-decoration: none; font-family: 'Inter', sans-serif;
+    transition: all 0.35s;
+  }
+  nav.is-dark .nav-cta {
+    background: rgba(255,182,217,0.15);
+    border: 1px solid rgba(255,182,217,0.35);
+    color: var(--pink);
+  }
+  nav.is-dark .nav-cta:hover { background: rgba(255,182,217,0.25); border-color: rgba(255,182,217,0.6); }
+  nav.is-light .nav-cta {
+    background: var(--light-tx);
+    border: 1px solid transparent;
+    color: white;
+  }
+  nav.is-light .nav-cta:hover { opacity: 0.85; }
+
+  /* ══════════════════════════════
+     HERO (dark)
+  ══════════════════════════════ */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark-bg);
+    display: flex; align-items: center;
+    padding: 100px 48px 80px;
+    position: relative; overflow: hidden;
+  }
+
+  /* starfield glow */
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(100,60,180,0.22) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(60,20,120,0.14) 0%, transparent 60%);
+  }
+  .stars-bg {
+    position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none;
+  }
+  .stars-bg span {
+    position: absolute; border-radius: 50%;
+    background: #fff;
+    animation: twinkle var(--d, 3s) ease-in-out infinite alternate;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes twinkle {
+    from { opacity: 0.2; transform: scale(1); }
+    to   { opacity: 1;   transform: scale(1.5); }
+  }
+
+  /* sharp bottom edge — no gradient, clean cut */
+  .hero-fade { display: none; }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: center; width: 100%;
+  }
+
+  /* browser mockup */
+  .browser-wrap { position: relative; }
+  .browser {
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08);
+    background: #1a1030;
+  }
+  .browser-bar {
+    background: #241838; padding: 10px 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .browser-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .browser-dot:nth-child(1) { background: #ff5f56; }
+  .browser-dot:nth-child(2) { background: #ffbd2e; }
+  .browser-dot:nth-child(3) { background: #27c93f; }
+  .browser-url {
+    flex: 1; background: rgba(255,255,255,0.06); border-radius: 6px;
+    padding: 4px 10px; font-size: 11px; color: var(--dark-tx-soft);
+    margin-left: 8px; letter-spacing: 0.02em; font-family: 'Inter', sans-serif;
+  }
+  .browser-screen {
+    position: relative; aspect-ratio: 16/10; overflow: hidden;
+  }
+  .browser-screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .browser-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(20,10,40,0.15) 0%, rgba(80,40,140,0.1) 100%);
+  }
+  .browser-stars-gif {
+    position: absolute; inset: 0;
+    background: url('assets/stars.gif') center/cover;
+    opacity: 0.35; mix-blend-mode: screen;
+  }
+  .mascot-float {
+    position: absolute; bottom: 18px; right: 18px;
+    width: 52px; animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px rgba(200,160,255,0.6));
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+  .code-snippet {
+    position: absolute; top: 16px; left: 16px;
+    background: rgba(16,10,30,0.82); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
+    padding: 10px 14px; font-family: "SF Mono", Monaco, monospace;
+    font-size: 10px; line-height: 1.75; color: rgba(242,233,246,0.88);
+    max-width: 220px;
+  }
+  .c-purple { color: #c9a8ff; }
+  .c-pink   { color: #ffb6d9; }
+  .c-gold   { color: #ffd9a8; }
+  .c-green  { color: #9ef0b0; }
+  .c-soft   { color: rgba(242,233,246,0.4); }
+  .sky-badge {
+    position: absolute; top: 16px; right: 16px;
+    background: rgba(255,200,120,0.12); border: 1px solid rgba(255,200,120,0.3);
+    border-radius: 999px; padding: 5px 12px;
+    font-size: 10px; color: var(--gold); letter-spacing: 0.1em;
+    font-weight: 600; backdrop-filter: blur(8px);
+    display: flex; align-items: center; gap: 6px;
+    font-family: 'Inter', sans-serif;
+  }
+  .sky-badge::before { content: "✦"; font-size: 9px; }
+
+  /* hero text */
+  .hero-tag {
+    display: inline-block; font-size: 11px; letter-spacing: 0.22em;
+    font-weight: 600; color: var(--purple); margin-bottom: 20px;
+    text-transform: uppercase; font-family: 'Inter', sans-serif;
+  }
+  .hero-h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: 700; line-height: 1.1;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #f2e9f6 25%, #c9a8ff 60%, #ffb6d9 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.03em;
+  }
+  .hero-sub {
+    font-size: 17px; color: var(--dark-tx-soft);
+    max-width: 400px; margin-bottom: 36px; line-height: 1.7;
+    font-weight: 400;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, rgba(200,160,255,0.2), rgba(255,182,217,0.15));
+    border: 1px solid rgba(200,160,255,0.4);
+    color: var(--dark-tx); border-radius: 999px;
+    padding: 14px 28px; font-size: 15px; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+    transition: all 0.25s; font-family: 'Inter', sans-serif;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary:hover {
+    border-color: rgba(200,160,255,0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(150,100,255,0.25);
+  }
+  .btn-chrome-icon { width: 20px; height: 20px; flex-shrink: 0; }
+  .btn-note { font-size: 12px; color: var(--dark-tx-soft); margin-top: 12px; font-weight: 400; }
+
+  /* ══════════════════════════════
+     LIGHT SECTIONS
+  ══════════════════════════════ */
+
+  .section-label {
+    text-align: center; font-size: 11px; letter-spacing: 0.28em;
+    color: var(--light-purple); font-weight: 600; text-transform: uppercase;
+    margin-bottom: 12px; font-family: 'Inter', sans-serif;
+  }
+  .section-title {
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700; margin-bottom: 12px;
+    color: var(--light-tx); letter-spacing: -0.02em;
+  }
+  .section-sub {
+    text-align: center; color: var(--light-tx-soft);
+    font-size: 15px; max-width: 480px; margin: 0 auto 56px;
+    font-weight: 400; line-height: 1.7;
+  }
+
+  /* ── CARDS SECTION ── */
+  .cards-section {
+    padding: 80px 48px 100px;
+    background: var(--light-bg);
+  }
+
+  /* 3 cards horizontal */
+  .holo-row-main {
+    display: flex; gap: 28px; justify-content: center;
+    align-items: flex-end;
+  }
+
+  /* ═══ HOLO CARD ═══ */
+  .holo {
+    --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg;
+    position: relative;
+    width: 172px; aspect-ratio: 63/88;
+    border-radius: 16px; padding: 3px;
+    background:
+      linear-gradient(#1d1526, #1d1526) padding-box,
+      conic-gradient(from 210deg, #ffb6d9, #e8c3ff, #ffe9b3, #ffc4a8, #f7b8ff, #c9d4ff, #ffb6d9) border-box;
+    border: 2.5px solid transparent;
+    transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.15s ease-out, box-shadow 0.3s;
+    cursor: pointer;
+    box-shadow: 0 16px 36px rgba(0,0,0,0.22);
+    flex-shrink: 0;
+  }
+  .holo:nth-child(2) {
+    /* middle card slightly bigger */
+    width: 196px;
+    transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-12px);
+    box-shadow: 0 24px 48px rgba(100,50,200,0.2), 0 0 0 1px rgba(200,160,255,0.15);
+  }
+  .holo:hover {
+    box-shadow: 0 24px 52px rgba(255,150,200,0.3), 0 12px 30px rgba(0,0,0,0.3);
+    transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px) !important;
+  }
+  .holo-inner {
+    position: absolute; inset: 3px; border-radius: 13px; overflow: hidden;
+    background-size: cover; background-position: center;
+  }
+  .holo-inner::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 6;
+    background:
+      radial-gradient(320px circle at var(--mx) var(--my),
+        rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.0) 42%),
+      conic-gradient(from 0deg at var(--mx) var(--my),
+        rgba(255,120,190,0.16), rgba(150,190,255,0.16), rgba(255,230,150,0.14),
+        rgba(200,140,255,0.16), rgba(255,120,190,0.16));
+    mix-blend-mode: screen;
+  }
+  .holo-eyebrow {
+    position: absolute; top: 9px; left: 0; right: 0; text-align: center; z-index: 5;
+    font-size: 7.5px; letter-spacing: 0.32em; font-weight: 700;
+    color: rgba(255,255,255,0.9); text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+    text-transform: uppercase; font-family: 'Inter', sans-serif;
+  }
+  .holo-bottom {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 32px 10px 11px; z-index: 5;
+    background: linear-gradient(transparent, rgba(20,10,30,0.9));
+    text-align: center;
+  }
+  .holo-name {
+    font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700;
+    letter-spacing: -0.01em; text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    white-space: nowrap; color: white;
+  }
+  .holo-rarity {
+    margin: 2px 0 6px; font-size: 9px; letter-spacing: 0.28em;
+    color: #ffd9a8; text-shadow: 0 0 8px rgba(255,200,120,0.8);
+    text-transform: uppercase; font-family: 'Inter', sans-serif;
+  }
+  .holo-caught {
+    display: inline-block; font-size: 9px; letter-spacing: 0.04em;
+    background: rgba(255,255,255,0.14); backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.22); border-radius: 99px; padding: 3px 10px;
+    color: rgba(255,255,255,0.92); font-family: 'Inter', sans-serif;
+  }
+  /* card backgrounds */
+  .card-cloud .holo-inner  { background-image: url('assets/cloud.jpg'); }
+  .card-night .holo-inner  { background-image: url('assets/night.png'); }
+  .card-window .holo-inner { background-image: url('assets/windowpic1.png'); background-position: top center; }
+
+  /* effects */
+  .fx-rainbow {
+    position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; border-radius: 13px;
+  }
+  .fx-rainbow::after {
+    content: ""; position: absolute; width: 190px; height: 190px; left: 18px; top: 40px;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 3px rgba(255,120,120,0.32), 0 0 0 7px rgba(255,190,110,0.28),
+      0 0 0 11px rgba(200,230,100,0.22), 0 0 0 16px rgba(80,200,200,0.2),
+      0 0 0 21px rgba(100,130,255,0.2), 0 0 0 26px rgba(180,80,255,0.18);
+    animation: rainbowPulse 4s ease-in-out infinite;
+  }
+  @keyframes rainbowPulse { 0%,100%{opacity:0.55;} 50%{opacity:1;} }
+  .fx-moon {
+    position: absolute; inset: 0; pointer-events: none; z-index: 2; border-radius: 13px; overflow: hidden;
+  }
+  .fx-moon::before {
+    content: "🌕"; position: absolute; top: 14px; right: 16px;
+    font-size: 26px; filter: drop-shadow(0 0 10px rgba(255,220,150,0.8));
+    animation: moonGlow 3s ease-in-out infinite alternate;
+  }
+  @keyframes moonGlow { from{filter:drop-shadow(0 0 6px rgba(255,220,150,0.5));} to{filter:drop-shadow(0 0 20px rgba(255,220,150,1));} }
+
+  /* ── FEATURES ── */
+  .features-section {
+    padding: 80px 48px 100px;
+    background: linear-gradient(to bottom, var(--light-bg), #f5edff);
+  }
+  .features-wrap { max-width: 1100px; margin: 0 auto; }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px; margin-top: 56px;
+  }
+  .feature-card {
+    background: var(--light-card);
+    border: 1px solid var(--light-border);
+    border-radius: 20px; padding: 28px 24px;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    backdrop-filter: blur(8px);
+  }
+  .feature-card:hover {
+    border-color: rgba(124,58,237,0.25);
+    box-shadow: 0 8px 24px rgba(124,58,237,0.08);
+    transform: translateY(-2px);
+  }
+  .feature-icon { font-size: 28px; margin-bottom: 14px; }
+  .feature-title {
+    font-size: 15px; font-weight: 600; margin-bottom: 8px;
+    color: var(--light-tx); font-family: 'Inter', sans-serif;
+  }
+  .feature-text { font-size: 13.5px; color: var(--light-tx-soft); line-height: 1.65; font-weight: 400; }
+
+  /* ── TRUST ── */
+  .trust-section {
+    padding: 60px 48px 80px;
+    text-align: center;
+    background: #f5edff;
+  }
+  .trust-section .section-title { color: var(--light-tx); }
+  .trust-pills {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    justify-content: center; margin-top: 28px;
+  }
+  .trust-pill {
+    background: rgba(255,255,255,0.9);
+    border: 1px solid rgba(180,130,230,0.25);
+    border-radius: 999px; padding: 9px 22px;
+    font-size: 13.5px; color: var(--light-tx-soft);
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 500; font-family: 'Inter', sans-serif;
+    box-shadow: 0 2px 8px rgba(124,58,237,0.06);
+  }
+  .trust-pill span { color: #059669; font-weight: 600; }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    padding: 100px 48px;
+    text-align: center;
+    background: linear-gradient(to bottom, #f5edff, var(--light-bg));
+    position: relative; overflow: hidden;
+  }
+  .cta-glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(180,130,255,0.1) 0%, transparent 70%);
+  }
+  .cta-section > * { position: relative; z-index: 1; }
+  .cta-title {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 700; margin-bottom: 16px;
+    color: var(--light-tx); letter-spacing: -0.02em;
+  }
+  .cta-sub {
+    color: var(--light-tx-soft); font-size: 16px; margin-bottom: 36px;
+    max-width: 440px; margin-left: auto; margin-right: auto;
+    line-height: 1.7; font-weight: 400;
+  }
+  /* light CTA button */
+  .btn-dark {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--light-tx);
+    color: white; border-radius: 999px;
+    padding: 16px 32px; font-size: 15px; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+    transition: all 0.25s; font-family: 'Inter', sans-serif;
+    box-shadow: 0 4px 20px rgba(30,16,48,0.2);
+  }
+  .btn-dark:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(30,16,48,0.3);
+  }
+  .cta-note { font-size: 12px; color: var(--light-tx-soft); margin-top: 16px; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(180,130,230,0.15);
+    padding: 28px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px; color: var(--light-tx-soft);
+    background: var(--light-bg);
+    font-family: 'Inter', sans-serif;
+  }
+  footer a { color: var(--light-tx-soft); text-decoration: none; transition: color 0.2s; }
+  footer a:hover { color: var(--light-tx); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .hero { padding: 90px 24px 80px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .browser-wrap { order: -1; }
+    .cards-section, .features-section, .trust-section, .cta-section { padding: 60px 24px; }
+    .holo-row-main { gap: 14px; }
+    .holo { width: 130px !important; }
+    .holo:nth-child(2) { width: 148px !important; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .holo-row-main { flex-wrap: wrap; justify-content: center; }
+    .features-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <img src="assets/icon128.png" alt="Bloom Tab icon">
+    Bloom Tab
+  </a>
+  <a class="nav-cta" href="#" target="_blank">Add to Chrome — Free</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="stars-bg" id="starsEl"></div>
+  <div class="hero-inner">
+
+    <!-- LEFT: browser mockup -->
+    <div class="browser-wrap">
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="browser-dot"></div>
+          <div class="browser-dot"></div>
+          <div class="browser-dot"></div>
+          <div class="browser-url">New Tab · bloom-tab</div>
+        </div>
+        <div class="browser-screen">
+          <img src="assets/cloud.jpg" alt="Bloom Tab">
+          <div class="browser-overlay"></div>
+          <div class="browser-stars-gif"></div>
+          <div class="code-snippet">
+            <span class="c-purple">const</span> sky <span class="c-soft">=</span> <span class="c-pink">realWeather</span><span class="c-soft">(</span><span class="c-gold">city</span><span class="c-soft">)</span><br>
+            <span class="c-purple">if</span> <span class="c-soft">(</span>sky<span class="c-soft">.</span><span class="c-green">sunset</span><span class="c-soft">)</span> <span class="c-soft">{</span><br>
+            &nbsp;&nbsp;bloom<span class="c-soft">.</span><span class="c-pink">whisper</span><span class="c-soft">(</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-gold">"go watch it 🌅"</span><br>
+            &nbsp;&nbsp;<span class="c-soft">)</span><br>
+            <span class="c-soft">}</span>
+          </div>
+          <div class="sky-badge">Sunset in 12 min</div>
+          <img src="assets/star3d.png" alt="Bloom" class="mascot-float">
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: text -->
+    <div class="hero-text">
+      <div class="hero-tag">Chrome Extension · Free</div>
+      <h1 class="hero-h1">Your browser<br>can be beautiful too.</h1>
+      <p class="hero-sub">Hand-painted skies that quietly follow the real one outside your window. Rain, full moons, sunsets — mixed with a little magic.</p>
+      <a class="btn-primary" href="#" target="_blank">
+        <svg class="btn-chrome-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="4" fill="white" opacity="0.9"/>
+          <path d="M12 8h8.5a9 9 0 1 0-4.25 13.5" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+          <path d="M12 8L8 14.93" stroke="#ea4335" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+          <path d="M12 8l4 7" stroke="#34a853" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+        </svg>
+        Add to Chrome — it's free
+      </a>
+      <p class="btn-note">No account · No tracking · Everything can be turned off</p>
+    </div>
+
+  </div>
+  <!-- gradient fade → light sections -->
+  <div class="hero-fade"></div>
+</section>
+
+<!-- ══ CARDS SECTION ══ -->
+<section class="cards-section">
+  <div class="section-label">Collectible sky moments</div>
+  <h2 class="section-title">Catch what the sky gives you</h2>
+  <p class="section-sub">Rainbows, full moons, meteor showers — rare sky moments become shimmering collectible cards in your own little collection.</p>
+
+  <div class="holo-row-main">
+
+    <!-- Card 1: Rainbow -->
+    <div class="holo card-cloud">
+      <div class="holo-inner">
+        <div class="fx-rainbow"></div>
+      </div>
+      <div class="holo-eyebrow">✦ Bloom Collection</div>
+      <div class="holo-bottom">
+        <div class="holo-name">Rainbow</div>
+        <div class="holo-rarity">✦ rare</div>
+        <div class="holo-caught">caught today 🌈</div>
+      </div>
+    </div>
+
+    <!-- Card 2: Full Moon (center, bigger) -->
+    <div class="holo card-night">
+      <div class="holo-inner">
+        <div class="fx-moon"></div>
+      </div>
+      <div class="holo-eyebrow">✦ Bloom Collection</div>
+      <div class="holo-bottom">
+        <div class="holo-name">Full Moon</div>
+        <div class="holo-rarity">✦ rare</div>
+        <div class="holo-caught">Jul 4 · 11:08 pm</div>
+      </div>
+    </div>
+
+    <!-- Card 3: Golden Hour -->
+    <div class="holo card-window">
+      <div class="holo-inner"></div>
+      <div class="holo-eyebrow">✦ Bloom Collection</div>
+      <div class="holo-bottom">
+        <div class="holo-name">Golden Hour</div>
+        <div class="holo-rarity">✦✦ legendary</div>
+        <div class="holo-caught">first sunset 🌅</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section class="features-section">
+  <div class="features-wrap">
+    <div class="section-label">What's inside</div>
+    <h2 class="section-title">Little joys, everywhere</h2>
+    <p class="section-sub">No timers. No streaks. No motivational quotes. Bloom doesn't try to make you more productive — it makes your browser feel softer.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🌦</div>
+        <div class="feature-title">Alive with your real sky</div>
+        <div class="feature-text">Rain, snow, rainbows, sunrises and full moons appear when they happen in reality. Painted worlds, real weather.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <div class="feature-title">3 dreamy worlds</div>
+        <div class="feature-text">Soft pink clouds, a glowing sunrise meadow, and a starlit night garden — each with its own mood and details.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎧</div>
+        <div class="feature-title">Ambient sounds</div>
+        <div class="feature-text">Gentle rain, forest, pink noise and brown noise — a softer background for long days at your computer.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⭐</div>
+        <div class="feature-title">Meet Bloom</div>
+        <div class="feature-text">A tiny star companion. Completely useless. Poke it anyway — it feels nice.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✦</div>
+        <div class="feature-title">Catch sky moments</div>
+        <div class="feature-text">Caught a rainbow? A full moon? It becomes a shimmering card in your collection. No race — just beautiful days, kept.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🕯</div>
+        <div class="feature-title">Little details</div>
+        <div class="feature-text">Cursor sparkles, glowing sticky notes, cute bookmarks — small things that make the space yours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRUST ══ -->
+<section class="trust-section">
+  <div class="section-label">Private &amp; light</div>
+  <h2 class="section-title">Safe and quiet, always</h2>
+  <div class="trust-pills">
+    <div class="trust-pill"><span>✓</span> No account required</div>
+    <div class="trust-pill"><span>✓</span> No data collection</div>
+    <div class="trust-pill"><span>✓</span> No tracking</div>
+    <div class="trust-pill"><span>✓</span> Won't slow your computer</div>
+    <div class="trust-pill"><span>✓</span> Everything can be turned off</div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <p style="font-size:40px; margin-bottom:20px;">🌷</p>
+  <h2 class="cta-title">You romanticize your life.<br>Your browser should too.</h2>
+  <p class="cta-sub">Candles, pretty mugs, golden hour — and then ten hours at your laptop. Your new tab can be part of the vibe.</p>
+  <a class="btn-dark" href="#" target="_blank">
+    <svg class="btn-chrome-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="4" fill="white" opacity="0.9"/>
+      <path d="M12 8h8.5a9 9 0 1 0-4.25 13.5" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+      <path d="M12 8L8 14.93" stroke="#ea4335" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+      <path d="M12 8l4 7" stroke="#34a853" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+    </svg>
+    Add to Chrome — it's free
+  </a>
+  <p class="cta-note">Chrome Web Store · Free · No account needed</p>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div>© 2025 Bloom Tab. All rights reserved.</div>
+  <div><a href="mailto:kate@bloom-tab.com">kate@bloom-tab.com</a></div>
+</footer>
+
+<script>
+  // Stars — inside hero, absolute positioned
+  const starsEl = document.getElementById('starsEl');
+  for (let i = 0; i < 140; i++) {
+    const s = document.createElement('span');
+    const size = Math.random() * 2.8 + 0.4;
+    s.style.left   = Math.random() * 100 + '%';
+    s.style.top    = Math.random() * 100 + '%';
+    s.style.width  = size + 'px';
+    s.style.height = size + 'px';
+    s.style.setProperty('--d',     (Math.random()*3+2).toFixed(1) + 's');
+    s.style.setProperty('--delay', (Math.random()*5).toFixed(1) + 's');
+    starsEl.appendChild(s);
+  }
+
+  // Nav: switch dark/light based on hero visibility
+  const nav = document.querySelector('nav');
+  const hero = document.querySelector('.hero');
+  nav.classList.add('is-dark');
+
+  const heroObserver = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      nav.classList.add('is-dark');
+      nav.classList.remove('is-light');
+    } else {
+      nav.classList.add('is-light');
+      nav.classList.remove('is-dark');
+    }
+  }, { threshold: 0.05 });
+  heroObserver.observe(hero);
+
+  // Fade stars as hero scrolls away
+  window.addEventListener('scroll', () => {
+    const heroH = hero.offsetHeight;
+    const progress = Math.min(window.scrollY / (heroH * 0.7), 1);
+    starsEl.style.opacity = 1 - progress;
+  }, { passive: true });
+
+  // Holo card parallax
+  document.querySelectorAll('.holo').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', `${x*100}%`);
+      card.style.setProperty('--my', `${y*100}%`);
+      card.style.setProperty('--rx', `${(y-0.5)*-14}deg`);
+      card.style.setProperty('--ry', `${(x-0.5)*14}deg`);
+      const inner = card.querySelector('.holo-inner');
+      if (inner) {
+        inner.style.setProperty('--mx', `${x*100}%`);
+        inner.style.setProperty('--my', `${y*100}%`);
+      }
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    });
+  });
+</script>
+
+</body>
+</html>
