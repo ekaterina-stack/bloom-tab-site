@@ -4,151 +4,58 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy — Bloom Tab</title>
-<meta name="description" content="Bloom Tab privacy policy: no account, no tracking, no data collection. Here's exactly how it works.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="assets/icon128.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --light-bg: #fdf4ff;
-    --light-tx: #1e1030;
-    --light-tx-soft: rgba(30,16,48,0.55);
-    --light-card: rgba(255,255,255,0.85);
-    --light-border: rgba(180,130,230,0.2);
-    --light-purple: #7c3aed;
-    --light-pink: #be185d;
-  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--light-bg);
-    color: var(--light-tx);
-    font-family: 'Inter', -apple-system, "SF Pro Text", sans-serif;
-    line-height: 1.65;
-  }
-  nav {
-    position: sticky; top: 0; z-index: 200;
-    padding: 16px 48px;
-    display: flex; align-items: center; justify-content: space-between;
-    background: rgba(253,244,255,0.88);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 1px 0 rgba(180,130,230,0.15);
-  }
-  .nav-logo {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 17px; font-weight: 600; letter-spacing: -0.02em;
-    color: var(--light-tx); text-decoration: none;
-  }
-  .nav-logo img { width: 26px; height: 26px; }
-  .nav-back {
-    border-radius: 999px; padding: 8px 20px;
-    font-size: 13.5px; font-weight: 500; text-decoration: none;
-    background: var(--light-tx); color: white;
-    transition: opacity 0.2s;
-  }
-  .nav-back:hover { opacity: 0.85; }
-
-  main { max-width: 720px; margin: 0 auto; padding: 64px 24px 96px; }
-  h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px; }
-  .updated { font-size: 13px; color: var(--light-tx-soft); margin-bottom: 36px; }
-  h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin: 40px 0 12px; }
-  p, li { font-size: 15px; color: rgba(30,16,48,0.8); }
-  p { margin-bottom: 12px; }
-  ul { padding-left: 22px; margin-bottom: 12px; }
-  li { margin: 6px 0; }
-  a { color: var(--light-purple); }
-  .tldr {
-    background: var(--light-card);
-    border: 1px solid var(--light-border);
-    border-radius: 16px;
-    padding: 22px 26px;
-    margin-bottom: 12px;
-  }
-  .tldr strong { display: block; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--light-pink); margin-bottom: 8px; }
-  .tldr p { margin: 0; }
-  code {
-    background: rgba(124,58,237,0.08);
-    border-radius: 6px; padding: 1px 6px;
-    font-size: 13px;
-  }
-  footer {
-    border-top: 1px solid rgba(180,130,230,0.15);
-    padding: 28px 48px;
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 13px; color: var(--light-tx-soft);
-  }
-  footer a { color: var(--light-tx-soft); text-decoration: none; }
-  footer a:hover { color: var(--light-tx); }
-  @media (max-width: 600px) {
-    nav { padding: 14px 20px; }
-    main { padding: 44px 20px 72px; }
-    h1 { font-size: 28px; }
-    footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
-  }
+  body { font-family: 'Inter', sans-serif; background: #fdf4ff; color: #1e1030; line-height: 1.7; }
+  header { padding: 24px 48px; border-bottom: 1px solid rgba(180,130,230,0.15); display: flex; align-items: center; gap: 10px; }
+  header a { text-decoration: none; color: #1e1030; font-weight: 600; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+  main { max-width: 720px; margin: 64px auto; padding: 0 24px 80px; }
+  h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .date { color: rgba(30,16,48,0.5); font-size: 14px; margin-bottom: 48px; }
+  h2 { font-size: 20px; font-weight: 600; margin: 36px 0 12px; }
+  p { color: rgba(30,16,48,0.75); margin-bottom: 16px; }
+  footer { text-align: center; padding: 32px; color: rgba(30,16,48,0.4); font-size: 13px; border-top: 1px solid rgba(180,130,230,0.15); }
+  footer a { color: rgba(30,16,48,0.5); text-decoration: none; }
 </style>
 </head>
 <body>
 
-<nav>
-  <a class="nav-logo" href="/"><img src="assets/icon128.png" alt="">Bloom Tab</a>
-  <a class="nav-back" href="/">← Back to Bloom Tab</a>
-</nav>
+<header>
+  <a href="/">
+    <img src="assets/icon128.png" width="26" height="26" alt="Bloom Tab">
+    Bloom Tab
+  </a>
+</header>
 
 <main>
   <h1>Privacy Policy</h1>
-  <div class="updated">Effective July 2026 · applies to the Bloom Tab Chrome extension and bloom-tab.com</div>
+  <p class="date">Last updated: July 7, 2025</p>
 
-  <div class="tldr">
-    <strong>The short version</strong>
-    <p>Bloom Tab has no accounts, no tracking, and collects no personal data. Your settings, notes and collection live in your own browser. The extension never reads your browsing history, the pages you visit, or anything you type outside its own new tab. We have nothing to sell, because we don't know who you are.</p>
-  </div>
+  <p>Bloom Tab is a Chrome extension that turns your new tab into a cozy, living sky. We take your privacy seriously — which is why we barely collect any data at all.</p>
 
-  <h2>What we never collect</h2>
-  <ul>
-    <li>No accounts, no sign-up, no email.</li>
-    <li>No browsing history, no page content, no keystrokes.</li>
-    <li>No cookies, no advertising or analytics trackers (no Google Analytics, no pixels).</li>
-    <li>No precise location — Bloom Tab never asks for the browser location permission.</li>
-    <li>Nothing is ever sold or shared with data brokers. There's nothing to sell.</li>
-  </ul>
+  <h2>What we collect</h2>
+  <p>We collect nothing personally identifiable. Bloom Tab does not require an account, login, or any personal information to function.</p>
+  <p>The extension stores your preferences (chosen world, sound settings, etc.) locally in your browser using Chrome's built-in storage. This data never leaves your device.</p>
 
-  <h2>What stays on your device</h2>
-  <p>Everything you customize is stored locally in your browser (extension storage): your chosen scene, settings, sticky notes, bookmarks, and your collection of caught sky moments. It never leaves your computer. Uninstalling the extension deletes all of it.</p>
+  <h2>Weather data</h2>
+  <p>To show you a sky that matches real weather, Bloom Tab may request your approximate location or use a city you manually set. This is used only to fetch weather conditions from a third-party API (Open-Meteo, which is privacy-friendly and requires no account). Your location is never stored by us.</p>
 
-  <h2>Weather and your approximate city</h2>
-  <p>Bloom Tab's scenes follow the real sky — rain, sunsets, the night stars. To do that, the extension needs to know roughly where you are and what the weather is like:</p>
-  <ul>
-    <li>Your <em>approximate</em> location (city-level) is estimated from your IP address using public geolocation services (such as ipinfo.io, ipwho.is, freeipapi.com), or you can simply set your city manually in settings.</li>
-    <li>Weather and sunrise/sunset times come from public weather services (met.no, open-meteo.com, wttr.in).</li>
-  </ul>
-  <p>These requests go directly from your browser to those services, like visiting any website — they see your IP address the way every website you open does, and handle it under their own privacy policies. Bloom Tab itself does not store your IP address and keeps only the resulting city name and coordinates in your local settings so the sky can match yours. Weather sync can be turned off entirely in settings.</p>
+  <h2>Analytics</h2>
+  <p>We do not use any analytics, tracking pixels, or behavioral monitoring. We have no idea who you are, and we'd like to keep it that way.</p>
 
-  <h2>Anonymous usage statistics</h2>
-  <p>To understand whether anyone actually enjoys Bloom Tab, the extension sends a tiny anonymous ping — for example: which scene is active, whether the mascot is on, and which ambient sound was played. These pings contain <em>no</em> user ID, no IP logging on our side, no browsing data, and nothing that could identify you. They cannot be linked to a person — we genuinely cannot tell one user from another. Pings are received via Google Apps Script and stored in a private spreadsheet.</p>
-
-  <h2>Bookmark icons</h2>
-  <p>If you add bookmarks to your new tab, their little icons (favicons) are fetched from DuckDuckGo's public icon service. That request shares only the domain of the bookmarked site — nothing about you.</p>
-
-  <h2>Permissions we ask for</h2>
-  <ul>
-    <li><code>storage</code> — to save your settings and collection locally;</li>
-    <li>access to the weather/geolocation services and Google Apps Script listed above — that's what the network permissions in the install prompt are for. Nothing else.</li>
-  </ul>
-
-  <h2>Children</h2>
-  <p>Bloom Tab is not directed at children under 13 and collects no personal information from anyone, including children.</p>
+  <h2>Third parties</h2>
+  <p>We do not sell, share, or transfer any data to third parties. We do not serve ads.</p>
 
   <h2>Changes</h2>
-  <p>If this policy ever changes in a meaningful way, the update will appear on this page with a new effective date. Knowing this extension, the most dramatic change you can expect is a new kind of sky.</p>
+  <p>If we ever update this policy, we'll update the date above and note it in the extension's update log.</p>
 
   <h2>Contact</h2>
-  <p>Questions, concerns, or just want to say the sunset card is pretty? <a href="mailto:kate@bloom-tab.com">kate@bloom-tab.com</a></p>
+  <p>Questions? Reach us at <a href="mailto:kate@bloom-tab.com">kate@bloom-tab.com</a></p>
 </main>
 
 <footer>
-  <div>© 2026 Bloom Tab. All rights reserved.</div>
-  <div><a href="mailto:kate@bloom-tab.com">kate@bloom-tab.com</a></div>
+  <a href="/">← Back to Bloom Tab</a>
 </footer>
 
 </body>
