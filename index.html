@@ -502,10 +502,10 @@
     .section-title { font-size: 26px !important; }
     .section-sub { font-size: 14px; margin-bottom: 36px; }
 
-    /* Holo cards — 2 per row on tiny screens */
-    .holo-row-main { gap: 10px; }
-    .holo { width: 110px !important; }
-    .holo:nth-child(2) { width: 124px !important; transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-8px) !important; }
+    /* Holo cards — все одинаковые, помещаются в ряд */
+    .holo-row-main { gap: 8px; flex-wrap: nowrap !important; }
+    .holo { width: 100px !important; }
+    .holo:nth-child(2) { width: 100px !important; transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px) !important; }
 
     /* Feature cards */
     .feature-card { padding: 20px 16px; }
@@ -516,6 +516,7 @@
     /* CTA section */
     .cta-title { font-size: 28px !important; }
     .cta-sub { font-size: 15px; }
+    .btn-dark { width: 100%; justify-content: center; box-sizing: border-box; }
   }
 </style>
 </head>
