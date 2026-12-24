@@ -1,18 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- ══════════════════════════════════════════════════════════════════
-     ВАЖНО для всех сессий/редакторов: НЕ заменять секцию Analytics на
-     "we do not use any analytics" — расширение отправляет АНОНИМНЫЕ
-     usage-пинги (Google Apps Script), и Chrome Web Store data disclosure
-     заполняется соответственно. Полиси обязана это честно описывать,
-     иначе расхождение с декларацией стора. Согласовано с Катей 07.07.26.
-     Источник правды по позиционированию: for AI/positioning-brief.md.
-════════════════════════════════════════════════════════════════════ -->
+<!-- Политика описывает то, что расширение делает на самом деле. Меняется код (сеть, хранение,
+     разрешения), меняется и эта страница. Анонимной статистики больше нет с 24.12.2026.
+     Задание и факты: for AI/privacy-task.md -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy — Bloom Tab</title>
-<meta name="description" content="Bloom Tab privacy policy: no account, no tracking, no personal data. Here's exactly how it works.">
+<meta name="description" content="What Bloom Tab saves in your browser, which outside services it uses, and what each of them gets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -100,58 +95,92 @@
 
 <main>
   <h1>Privacy Policy</h1>
-  <div class="updated">Last updated: July 7, 2026 · applies to the Bloom Tab Chrome extension and bloom-tab.com</div>
+  <div class="updated">Last updated: December 24, 2026<br>Applies to the Bloom Tab Chrome extension and bloom-tab.com</div>
 
   <div class="tldr">
     <strong>The short version</strong>
-    <p>Bloom Tab has no accounts, no tracking, and collects no personal data. Your settings, notes and collection live in your own browser. The extension never reads your browsing history, the pages you visit, or anything you type outside its own new tab. We have nothing to sell, because we don't know who you are.</p>
+    <p>Bloom Tab has no accounts, no ads and no analytics. We don't run any servers, so nothing you do in Bloom is sent to us. Your notes and your collection stay in your browser. Your settings can sync through your Google account if Chrome sync is on. Weather, city search, bookmark icons and web search use outside services. Each one is listed below, with what it gets.</p>
   </div>
+
+  <h2>What stays in your browser</h2>
+  <p>Bloom saves these on your computer, inside Chrome, so they're there when you open a new tab:</p>
+  <ul>
+    <li>your notes, including past notes;</li>
+    <li>your bookmarks, and the sites you removed from them;</li>
+    <li>your collection of caught sky moments;</li>
+    <li>your city (its name and coordinates) and the latest weather;</li>
+    <li>your settings: world, buddy, sounds, how things look.</li>
+  </ul>
+  <p>Bloom keeps two copies of your notes, so they don't get lost if you clear your browsing data. Both copies are on your computer.</p>
+  <p>Notes and the collection aren't sent anywhere. To show the weather and bookmark icons, Bloom does send your city's coordinates and the domains of your bookmarks. More on both below.</p>
+
+  <h2>Settings sync</h2>
+  <p>If sync is on in your Chrome, your Bloom settings are also saved to your Google account, so your other computers get the same world and buddy. Google handles that sync, and we can't see it.</p>
+  <p>Your notes, bookmarks, collection, city and weather are not part of it.</p>
+
+  <h2>Your city and the weather</h2>
+  <p>Bloom can match its sky to the weather, sunrises and sunsets in your city. It asks for your city when you first set it up. If you choose "not now", Bloom doesn't look for your city or ask for the weather.</p>
+  <ul>
+    <li><b>If you type a city or ZIP code</b>, what you type goes to open-meteo.com, which sends back matching places.</li>
+    <li><b>If you press "find my city"</b>, Bloom asks ipinfo.io for a rough guess based on your IP address. If it doesn't answer, Bloom tries ipwho.is, then freeipapi.com. This only happens when you press the button.</li>
+    <li><b>Once a city is set and real weather is on</b>, Bloom sends its coordinates to api.met.no to get the weather. If that doesn't work, it tries open-meteo.com, then wttr.in. This happens each time you open a new tab, and now and then while the tab stays open.</li>
+  </ul>
+  <p>Bloom never asks Chrome for your location, so it doesn't know exactly where you are. It doesn't save your IP address either.</p>
+  <p>You can change your city in settings at any time. Turn off real weather in settings and Bloom stops checking it. Your city stays saved in your browser, so sunrises and sunsets still follow it. Bloom works those out on your computer.</p>
+
+  <h2>Search</h2>
+  <p>When you search from Bloom, your search goes to the search engine you chose in Chrome. In Bloom's settings you can pick Google, Bing, Yahoo or DuckDuckGo instead. Bloom doesn't keep a list of your searches.</p>
+
+  <h2>Bookmark icons</h2>
+  <p>When bookmarks are showing, their little icons come from DuckDuckGo (icons.duckduckgo.com). It gets the domain of each site, like <code>youtube.com</code>, but not the full link. The popular sites we suggest when you add a bookmark get their icons the same way. When bookmarks are hidden, Bloom doesn't load their icons.</p>
+
+  <h2>What outside services can see</h2>
+  <p>Any service your browser contacts can see your IP address, just like any website you visit. That's true for every service on this page. They handle what they receive under their own privacy policies.</p>
+
+  <h2>Permissions</h2>
+  <p>Bloom asks Chrome for two permissions:</p>
+  <ul>
+    <li><code>storage</code> to save your settings and the second copy of your notes;</li>
+    <li><code>search</code> to search with the engine you chose in Chrome.</li>
+  </ul>
 
   <h2>What we never collect</h2>
   <ul>
-    <li>No accounts, no sign-up, no email.</li>
-    <li>No browsing history, no page content, no keystrokes.</li>
-    <li>No cookies, no advertising or tracking pixels.</li>
-    <li>No precise location — Bloom Tab never asks for the browser location permission.</li>
-    <li>Nothing is ever sold or shared with data brokers, and we don't serve ads. There's nothing to sell.</li>
+    <li>Your name or email. There is no account to make.</li>
+    <li>Your browsing history, open tabs, or anything on the pages you visit. Bloom can't read them.</li>
+    <li>Your exact location.</li>
+    <li>Statistics about how you use Bloom. There are no analytics or trackers.</li>
   </ul>
+  <p>We don't show ads, and we don't sell your data.</p>
 
-  <h2>What stays on your device</h2>
-  <p>Everything you customize is stored locally in your browser (extension storage): your chosen scene, settings, sticky notes, bookmarks, and your collection of caught sky moments. It never leaves your computer. Uninstalling the extension deletes all of it.</p>
+  <h2>Limited Use</h2>
+  <p>Bloom Tab's use of user data complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy, including the Limited Use requirements</a>.</p>
+  <p>In plain words: Bloom uses your data only to make your new tab work, and shares it only with the services listed on this page, only for the features described here. It is never sold, used for ads, or used to decide whether someone gets credit or a loan.</p>
 
-  <h2>Weather and your approximate city</h2>
-  <p>Bloom Tab's scenes follow the real sky — rain, sunsets, the night stars. To do that, the extension needs to know roughly where you are and what the weather is like:</p>
+  <h2>Deleting your data</h2>
   <ul>
-    <li>Your <em>approximate</em> location (city-level) is estimated from your IP address using public geolocation services (such as ipinfo.io, ipwho.is, freeipapi.com), or you can simply set your city manually in settings.</li>
-    <li>Weather and sunrise/sunset times come from public weather services (met.no, open-meteo.com, wttr.in).</li>
+    <li>Closing a note moves it to past notes. If you delete it there, both copies are gone for good.</li>
+    <li>You can remove any bookmark from your new tab.</li>
+    <li>Removing Bloom from Chrome deletes everything it saved on your computer, including both copies of your notes.</li>
   </ul>
-  <p>These requests go directly from your browser to those services, like visiting any website — they see your IP address the way every website you open does, and handle it under their own privacy policies. Bloom Tab itself does not store your IP address and keeps only the resulting city name and coordinates in your local settings so the sky can match yours. Weather sync can be turned off entirely in settings.</p>
+  <p>If you use Chrome sync, the copy of your settings in your Google account is stored by Google, and we can't delete it for you.</p>
 
-  <h2>Anonymous usage statistics</h2>
-  <p>To understand whether anyone actually enjoys Bloom Tab, the extension sends a tiny anonymous ping — for example: which scene is active, whether the mascot is on, and which ambient sound was played. These pings contain <em>no</em> user ID, no IP logging on our side, no browsing data, and nothing that could identify you. They cannot be linked to a person — we genuinely cannot tell one user from another. Pings are received via Google Apps Script and stored in a private spreadsheet.</p>
-
-  <h2>Bookmark icons</h2>
-  <p>If you add bookmarks to your new tab, their little icons (favicons) are fetched from DuckDuckGo's public icon service. That request shares only the domain of the bookmarked site — nothing about you.</p>
-
-  <h2>Permissions we ask for</h2>
-  <ul>
-    <li><code>storage</code> — to save your settings and collection locally;</li>
-    <li>access to the weather/geolocation services and Google Apps Script listed above — that's what the network permissions in the install prompt are for. Nothing else.</li>
-  </ul>
+  <h2>This website</h2>
+  <p>bloom-tab.com has no analytics or ads. It's hosted by Cloudflare and loads its font from Google Fonts, so both can see your IP address when you visit.</p>
 
   <h2>Children</h2>
-  <p>Bloom Tab is not directed at children under 13 and collects no personal information from anyone, including children.</p>
+  <p>Bloom Tab isn't directed at children under 13, and we don't collect personal information from anyone through it, children included.</p>
 
   <h2>Changes</h2>
-  <p>If this policy ever changes in a meaningful way, the update will appear on this page with a new date. Knowing this extension, the most dramatic change you can expect is a new kind of sky.</p>
+  <p>If Bloom starts handling data differently, we'll update this page and the date at the top.</p>
 
   <h2>Contact</h2>
-  <p>Questions, concerns, or just want to say the sunset card is pretty? <a href="mailto:kate@bloom-tab.com">kate@bloom-tab.com</a></p>
+  <p>Questions about any of this? Write to <a href="mailto:support@bloom-tab.com">support@bloom-tab.com</a>.</p>
 </main>
 
 <footer>
   <div>© 2026 Bloom Tab. All rights reserved.</div>
-  <div><a href="mailto:kate@bloom-tab.com">kate@bloom-tab.com</a></div>
+  <div><a href="mailto:support@bloom-tab.com">support@bloom-tab.com</a></div>
 </footer>
 
 </body>
